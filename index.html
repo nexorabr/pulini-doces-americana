@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pulini doces e tortas · Americana</title>
+<meta name="description" content="Tortinhas, bolos e sobremesas da Pulini, no Centro de Americana. Peça pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Homemade+Apple&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#3B2416;--papel:#F4ECDD;--papel-2:#EADFCB;--madeira:#2A1A10;--pauta:#B33A2E;--fita:#6B4A32;--linha:rgba(59,36,22,.16);
+--ft:'Cardo',Georgia,serif;--fm:'Homemade Apple',cursive;--fx:'Lato',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font-family:var(--fx);font-size:17px;line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.rot{font:700 12px/1 var(--fx);letter-spacing:.2em;text-transform:uppercase}
+.mao{font-family:var(--fm);font-size:15px;line-height:1.9;color:var(--tinta)}
+
+/* fita de gorgorão */
+.fita{display:inline-block;background:var(--fita);color:var(--papel);padding:9px 16px 8px;position:relative;
+  font:700 12px/1 var(--fx);letter-spacing:.18em;text-transform:uppercase;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px)}
+.fita::after{content:"";position:absolute;inset:3px;border:1px dashed rgba(244,236,221,.55);pointer-events:none}
+
+/* ficha pautada */
+.ficha{background:var(--papel);position:relative;padding:34px 30px 28px;
+  background-image:linear-gradient(var(--pauta),var(--pauta)),repeating-linear-gradient(180deg,transparent 0 31px,var(--linha) 31px 32px);
+  background-size:100% 2px,100% 100%;background-position:0 58px,0 64px;background-repeat:no-repeat,repeat-y;
+  box-shadow:0 1px 0 rgba(0,0,0,.06),0 14px 30px -18px rgba(42,26,16,.5)}
+.ficha .topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;height:30px}
+.ficha .num{font:400 15px/1 var(--ft);color:var(--pauta)}
+
+/* topo */
+header{border-bottom:1px solid var(--linha)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.marca{font:italic 400 30px/1 var(--ft);text-decoration:none}
+.marca small{font:700 10px/1 var(--fx);letter-spacing:.22em;text-transform:uppercase;font-style:normal;margin-left:10px;vertical-align:middle}
+.btn{display:inline-block;background:var(--tinta);color:var(--papel);text-decoration:none;font:700 13px/1 var(--fx);
+  letter-spacing:.14em;text-transform:uppercase;padding:16px 22px;transition:background .2s}
+.btn:hover{background:var(--pauta)}
+.btn.claro{background:var(--papel);color:var(--tinta)}
+.btn.claro:hover{background:#fff}
+
+/* hero */
+.hero{padding:64px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+.hero h1{font:400 clamp(44px,5.6vw,78px)/1.02 var(--ft);letter-spacing:-.01em;margin:20px 0 22px}
+.hero h1 em{color:var(--pauta)}
+.hero p.lead{max-width:30em;font-size:18px}
+.hero .acoes{display:flex;gap:22px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.hero .acoes a.link{font:700 13px/1 var(--fx);letter-spacing:.14em;text-transform:uppercase;text-underline-offset:6px}
+.hero figure{position:relative}
+.hero figure img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.hero figure .fita{position:absolute;left:-14px;top:26px}
+.hero .bilhete{position:absolute;right:-10px;bottom:-34px;width:250px;transform:rotate(-2deg);padding:30px 22px 18px}
+.hero .bilhete .mao{font-size:13px}
+
+/* fichário */
+.fichario{background:var(--madeira);color:var(--papel);padding:90px 0 100px}
+.fichario h2,.vitrine h2,.preparo h2{font:400 clamp(36px,4vw,56px)/1.05 var(--ft)}
+.fichario .cab{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:44px;flex-wrap:wrap}
+.fichario .cab p{max-width:26em;opacity:.85}
+.abas{display:flex;gap:6px;flex-wrap:wrap;position:relative;z-index:2}
+.abas button{border:0;cursor:pointer;background:#4a3324;color:var(--papel);padding:14px 18px 12px;font:700 12px/1 var(--fx);
+  letter-spacing:.16em;text-transform:uppercase;position:relative;transition:background .2s,transform .2s}
+.abas button::after{content:"";position:absolute;inset:3px;border:1px dashed rgba(244,236,221,.35)}
+.abas button[aria-selected="true"]{background:var(--fita);transform:translateY(-6px)}
+.abas button[aria-selected="true"]::after{border-color:rgba(244,236,221,.7)}
+.abas button:hover{background:var(--fita)}
+.pilha{position:relative;color:var(--tinta)}
+.pilha::before,.pilha::after{content:"";position:absolute;inset:0;background:var(--papel-2);transform:translate(10px,10px)}
+.pilha::after{transform:translate(5px,5px);background:#efe6d4}
+.painel{display:none;position:relative;z-index:1;grid-template-columns:1fr 1fr;min-height:520px}
+.painel.ativo{display:grid}
+.painel img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.painel .ficha{box-shadow:none;padding:34px 40px 34px;display:flex;flex-direction:column}
+.painel h3{font:italic 400 clamp(34px,3.4vw,48px)/1.1 var(--ft);margin:26px 0 14px}
+.painel dl{display:grid;grid-template-columns:auto 1fr;column-gap:16px;row-gap:0;line-height:32px}
+.painel dt{font:700 11px/32px var(--fx);letter-spacing:.18em;text-transform:uppercase}
+.painel dd{font-size:16px}
+.painel .mao{margin-top:12px;color:var(--pauta)}
+.painel .btn{margin-top:auto;align-self:flex-start}
+.painel .rodape-ficha{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* vitrine */
+.vitrine{padding:100px 0 90px}
+.vitrine .cab{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.prateleira{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding:0 0 22px;position:relative}
+.prateleira::after{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(200,215,210,.55));border-top:1px solid rgba(59,36,22,.25);
+  box-shadow:0 10px 18px -10px rgba(42,26,16,.45)}
+.item{text-decoration:none;display:block}
+.item img{aspect-ratio:3/4;object-fit:cover;width:100%;transition:transform .35s}
+.item:hover img{transform:translateY(-6px)}
+.item .eti{margin-top:12px;font:italic 400 20px/1.2 var(--ft)}
+.item .eti span{display:block;font:700 11px/1.6 var(--fx);letter-spacing:.18em;text-transform:uppercase;font-style:normal;color:var(--pauta)}
+
+/* preparo */
+.preparo{padding:30px 0 110px}
+.preparo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.preparo .ficha{transform:rotate(-1deg);padding:34px 40px 36px}
+.preparo ol{list-style:none;counter-reset:p;margin-top:26px}
+.preparo li{counter-increment:p;display:grid;grid-template-columns:44px 1fr;line-height:32px;padding-bottom:32px}
+.preparo li:last-child{padding-bottom:0}
+.preparo li::before{content:counter(p,decimal-leading-zero);font:400 22px/32px var(--ft);color:var(--pauta)}
+.preparo li b{font-weight:700}
+.preparo .foto{position:relative}
+.preparo .foto img{aspect-ratio:1/1;object-fit:cover;width:100%}
+
+/* endereço */
+.onde{background:var(--madeira);color:var(--papel);padding:90px 0}
+.onde .wrap{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:center}
+.onde .ficha{color:var(--tinta);transform:rotate(1.2deg)}
+.onde .ficha .fita{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-2deg)}
+.onde h2{font:400 clamp(34px,3.6vw,50px)/1.08 var(--ft);margin-bottom:20px}
+.onde address{font-style:normal;line-height:32px;font-size:18px;margin-top:6px}
+.onde .ficha p{line-height:32px}
+.onde .logo img{width:100%;max-width:460px;aspect-ratio:1/1;object-fit:cover;margin-left:auto}
+.onde .logo figcaption{margin-top:12px;opacity:.75;font-size:14px;text-align:right}
+
+footer{padding:34px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero .wrap,.preparo .wrap,.onde .wrap,.vitrine .cab{grid-template-columns:1fr;gap:40px}
+  .hero{padding:40px 0 80px}
+  .hero .bilhete{right:8px;width:220px}
+  .painel{grid-template-columns:1fr;min-height:0}
+  .painel img{min-height:0;aspect-ratio:4/3}
+  .painel .ficha{padding:30px 24px}
+  .prateleira{grid-template-columns:repeat(5,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-left:2px}
+  .prateleira::after{display:none}
+  .item{scroll-snap-align:start}
+  .onde .logo img{margin:0}
+  .onde .logo figcaption{text-align:left}
+}
+@media (max-width:480px){
+  .wrap{padding:0 20px}
+  .marca small{display:none}
+  header .btn{padding:13px 14px;font-size:11px}
+  .abas button{padding:12px 12px 10px;font-size:10.5px;letter-spacing:.12em}
+  .ficha{padding:30px 22px 24px}
+  .preparo .ficha{padding:30px 22px}
+  .hero figure .fita{left:-6px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="marca" href="#">Pulini<small>doces e tortas</small></a>
+  <a class="btn" href="https://wa.me/5519997912702?text=Oi!%20Vi%20o%20site%20da%20Pulini%20e%20queria%20fazer%20um%20pedido." target="_blank" rel="noopener">Pedir no WhatsApp</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="rot">Doceria · Centro de Americana</span>
+    <h1>Receita de família, <em>ficha por ficha.</em></h1>
+    <p class="lead">Tortinhas doces e salgadas, fatias de bolo e sobremesa no pote. Tudo feito com carinho para adoçar os seus melhores momentos.</p>
+    <div class="acoes">
+      <a class="btn" href="#fichario">Abrir o fichário</a>
+      <a class="link" href="https://wa.me/5519997912702?text=Oi!%20Vi%20o%20site%20da%20Pulini%20e%20queria%20fazer%20um%20pedido." target="_blank" rel="noopener">Ou já chama no WhatsApp</a>
+    </div>
+  </div>
+  <figure>
+    <img src="img/hero.jpg" alt="Vitrine de vidro com tortinhas de morango e tortinhas salgadas da Pulini" width="1600" height="900">
+    <span class="fita">Vitrine de hoje</span>
+    <div class="ficha bilhete">
+      <div class="topo"><span class="rot">Da cozinha de</span><span class="num">Nº 00</span></div>
+      <p class="mao">Pulini, doces e tortas</p>
+    </div>
+  </figure>
+</div></section>
+
+<section class="fichario" id="fichario"><div class="wrap">
+  <div class="cab">
+    <div><span class="rot">O fichário da casa</span><h2>Escolha uma ficha.</h2></div>
+    <p>Cada doce da Pulini tem a sua ficha. Toque na aba de fita para trocar, e peça direto pela ficha.</p>
+  </div>
+  <div class="abas" role="tablist">
+    <button role="tab" aria-selected="true" data-p="p1">Tortinha salgada</button>
+    <button role="tab" aria-selected="false" data-p="p2">Bolo branco</button>
+    <button role="tab" aria-selected="false" data-p="p3">Bolo de chocolate</button>
+    <button role="tab" aria-selected="false" data-p="p4">No pote</button>
+    <button role="tab" aria-selected="false" data-p="p5">Tortinha de morango</button>
+  </div>
+  <div class="pilha">
+    <article class="painel ativo" id="p1" role="tabpanel">
+      <img src="img/salgadas.jpg" alt="Tabuleiro de tortinhas salgadas com azeitona" loading="lazy">
+      <div class="ficha">
+        <div class="topo"><span class="rot">Da cozinha de: Pulini</span><span class="num">Nº 01</span></div>
+        <h3>Tortinha salgada</h3>
+        <dl><dt>Vai</dt><dd>massinha, recheio desfiado e rodela de azeitona</dd><dt>Bom pra</dt><dd>lanche da tarde, festa, mesa de café</dd></dl>
+        <p class="mao">sai de tabuleiro cheio</p>
+        <div class="rodape-ficha"><a class="btn" href="https://wa.me/5519997912702?text=Oi!%20Queria%20pedir%20a%20tortinha%20salgada%20da%20Pulini." target="_blank" rel="noopener">Pedir esta</a></div>
+      </div>
+    </article>
+    <article class="painel" id="p2" role="tabpanel">
+      <img src="img/bolo-branco.jpg" alt="Fatia de bolo branco com chantilly" loading="lazy">
+      <div class="ficha">
+        <div class="topo"><span class="rot">Da cozinha de: Pulini</span><span class="num">Nº 02</span></div>
+        <h3>Bolo branco com chantilly</h3>
+        <dl><dt>Vai</dt><dd>massa branca fofinha, recheio e cobertura de chantilly</dd><dt>Bom pra</dt><dd>a fatia de domingo</dd></dl>
+        <p class="mao">leve como deve ser</p>
+        <div class="rodape-ficha"><a class="btn" href="https://wa.me/5519997912702?text=Oi!%20Queria%20pedir%20o%20bolo%20branco%20com%20chantilly%20da%20Pulini." target="_blank" rel="noopener">Pedir esta</a></div>
+      </div>
+    </article>
+    <article class="painel" id="p3" role="tabpanel">
+      <img src="img/bolo-chocolate.jpg" alt="Fatia de bolo de chocolate com coco" loading="lazy">
+      <div class="ficha">
+        <div class="topo"><span class="rot">Da cozinha de: Pulini</span><span class="num">Nº 03</span></div>
+        <h3>Bolo de chocolate com coco</h3>
+        <dl><dt>Vai</dt><dd>massa de chocolate, recheio de coco e coco ralado por fora</dd><dt>Bom pra</dt><dd>quem não divide a fatia</dd></dl>
+        <p class="mao">chocolate e coco, sem erro</p>
+        <div class="rodape-ficha"><a class="btn" href="https://wa.me/5519997912702?text=Oi!%20Queria%20pedir%20o%20bolo%20de%20chocolate%20com%20coco%20da%20Pulini." target="_blank" rel="noopener">Pedir esta</a></div>
+      </div>
+    </article>
+    <article class="painel" id="p4" role="tabpanel">
+      <img src="img/pote.jpg" alt="Sobremesa no pote com chantilly e calda" loading="lazy">
+      <div class="ficha">
+        <div class="topo"><span class="rot">Da cozinha de: Pulini</span><span class="num">Nº 04</span></div>
+        <h3>Sobremesa no pote</h3>
+        <dl><dt>Vai</dt><dd>bolo de chocolate, creme, chantilly e calda por cima</dd><dt>Bom pra</dt><dd>comer de colher, onde estiver</dd></dl>
+        <p class="mao">pega e leva</p>
+        <div class="rodape-ficha"><a class="btn" href="https://wa.me/5519997912702?text=Oi!%20Queria%20pedir%20a%20sobremesa%20no%20pote%20da%20Pulini." target="_blank" rel="noopener">Pedir esta</a></div>
+      </div>
+    </article>
+    <article class="painel" id="p5" role="tabpanel">
+      <img src="img/tortinha-morango.jpg" alt="Tortinha com creme, chantilly e morango" loading="lazy">
+      <div class="ficha">
+        <div class="topo"><span class="rot">Da cozinha de: Pulini</span><span class="num">Nº 05</span></div>
+        <h3>Tortinha de morango</h3>
+        <dl><dt>Vai</dt><dd>massinha, creme dourado, chantilly e um morango inteiro</dd><dt>Bom pra</dt><dd>dar de presente (ou não)</dd></dl>
+        <p class="mao">o morango vai por último</p>
+        <div class="rodape-ficha"><a class="btn" href="https://wa.me/5519997912702?text=Oi!%20Queria%20pedir%20a%20tortinha%20de%20morango%20da%20Pulini." target="_blank" rel="noopener">Pedir esta</a></div>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="vitrine"><div class="wrap">
+  <div class="cab">
+    <div><span class="rot">Na prateleira</span><h2>A vitrine inteira, de uma vez.</h2></div>
+    <p>Do salgado ao doce, cinco fichas da casa. O que tem no dia e os valores a gente passa na conversa.</p>
+  </div>
+  <div class="prateleira">
+    <a class="item" href="https://wa.me/5519997912702?text=Oi!%20Queria%20pedir%20a%20tortinha%20salgada%20da%20Pulini." target="_blank" rel="noopener"><img src="img/salgadas.jpg" alt="" loading="lazy"><p class="eti"><span>Nº 01</span>Tortinha salgada</p></a>
+    <a class="item" href="https://wa.me/5519997912702?text=Oi!%20Queria%20pedir%20o%20bolo%20branco%20com%20chantilly%20da%20Pulini." target="_blank" rel="noopener"><img src="img/bolo-branco.jpg" alt="" loading="lazy"><p class="eti"><span>Nº 02</span>Bolo branco</p></a>
+    <a class="item" href="https://wa.me/5519997912702?text=Oi!%20Queria%20pedir%20o%20bolo%20de%20chocolate%20com%20coco%20da%20Pulini." target="_blank" rel="noopener"><img src="img/bolo-chocolate.jpg" alt="" loading="lazy"><p class="eti"><span>Nº 03</span>Chocolate com coco</p></a>
+    <a class="item" href="https://wa.me/5519997912702?text=Oi!%20Queria%20pedir%20a%20sobremesa%20no%20pote%20da%20Pulini." target="_blank" rel="noopener"><img src="img/pote.jpg" alt="" loading="lazy"><p class="eti"><span>Nº 04</span>Sobremesa no pote</p></a>
+    <a class="item" href="https://wa.me/5519997912702?text=Oi!%20Queria%20pedir%20a%20tortinha%20de%20morango%20da%20Pulini." target="_blank" rel="noopener"><img src="img/tortinha-morango.jpg" alt="" loading="lazy"><p class="eti"><span>Nº 05</span>Tortinha de morango</p></a>
+  </div>
+</div></section>
+
+<section class="preparo"><div class="wrap">
+  <div class="ficha">
+    <div class="topo"><span class="rot">Modo de preparo do pedido</span><span class="num">Nº 06</span></div>
+    <h2 style="margin-top:22px">Pedir é simples.</h2>
+    <ol>
+      <li><span><b>Escolha a ficha</b> no fichário ou na vitrine.</span></li>
+      <li><span><b>Toque em pedir:</b> abre o WhatsApp com a mensagem pronta.</span></li>
+      <li><span><b>Combine os detalhes</b> com a Pulini: quantidade, dia e valores.</span></li>
+    </ol>
+  </div>
+  <div class="foto"><img src="img/tortinha-morango.jpg" alt="Tortinha de morango sobre uma ficha de receita" loading="lazy"></div>
+</div></section>
+
+<section class="onde"><div class="wrap">
+  <div class="ficha">
+    <span class="fita">Onde fica</span>
+    <div class="topo"><span class="rot">Endereço da casa</span><span class="num">Nº 07</span></div>
+    <h2 style="margin-top:22px">No Centro de Americana.</h2>
+    <address>R. Fernando Camargo, 75 · loja 02<br>Centro · Americana, SP</address>
+    <p>Nota 5 em 86 avaliações no Google.</p>
+    <p style="margin-top:22px;display:flex;gap:14px;flex-wrap:wrap">
+      <a class="btn" href="https://maps.google.com/?cid=1283016801175015493" target="_blank" rel="noopener">Abrir no mapa</a>
+      <a class="btn" href="https://wa.me/5519997912702?text=Oi!%20Vi%20o%20site%20da%20Pulini%20e%20queria%20fazer%20um%20pedido." target="_blank" rel="noopener">WhatsApp</a>
+    </p>
+  </div>
+  <figure class="logo"><img src="img/logo.jpg" alt="Logo da Pulini doces e tortas" loading="lazy"><figcaption>(19) 99791-2702</figcaption></figure>
+</div></section>
+
+<footer><div class="wrap"><span>Pulini doces e tortas · Americana, SP</span><span>Feito com carinho, ficha por ficha.</span></div></footer>
+
+<script>
+document.querySelectorAll('.abas button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.abas button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.painel').forEach(p=>p.classList.toggle('ativo',p.id===b.dataset.p));
+}));
+</script>
+</body>
+</html>
